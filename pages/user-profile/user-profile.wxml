@@ -1,0 +1,29 @@
+<!-- pages/user-profile/user-profile.wxml -->
+<view class="container" wx:if="{{targetUser}}">
+
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <image class="user-avatar" src="{{targetUser.avatarUrl}}" mode="aspectFill" />
+    <view class="user-name">{{targetUser.nickName}}</view>
+    <view class="user-sub">寄售 {{sellingGoods.length}} 件商品</view>
+  </view>
+
+  <!-- 在售商品 -->
+  <view class="section-title">🛍️ 寄售中的商品</view>
+
+  <view wx:if="{{sellingGoods.length === 0}}" class="empty-tip">该用户暂无在售商品</view>
+
+  <view wx:else class="goods-grid">
+    <view
+      class="goods-card card"
+      wx:for="{{sellingGoods}}"
+      wx:key="id"
+      bindtap="onTapGoods"
+      data-id="{{item.id}}"
+    >
+      <image class="goods-img" src="{{item.images[0]}}" mode="aspectFill" />
+      <view class="goods-price">¥{{item.price}}</view>
+    </view>
+  </view>
+
+</view>

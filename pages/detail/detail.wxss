@@ -1,0 +1,155 @@
+/* pages/detail/detail.wxss */
+
+.container {
+  background: #f5f5f5;
+  padding-bottom: 160rpx;
+}
+
+/* 九宫格 */
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rpx;
+  background: #fff;
+  padding: 4rpx;
+  margin-bottom: 20rpx;
+}
+
+.img-cell {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.img-real {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.img-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border: 2rpx dashed #ddd;
+  box-sizing: border-box;
+}
+
+.img-empty-icon {
+  font-size: 48rpx;
+  color: #ccc;
+}
+
+/* 价格栏 */
+.price-bar {
+  background: #fff;
+  padding: 24rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.price {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #FF6B35;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #07C160;
+  background: #e8f9ef;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+}
+
+.status-booked {
+  color: #999;
+  background: #f0f0f0;
+}
+
+/* 区块 */
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 0 20rpx 20rpx;
+  padding: 24rpx 28rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.desc-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* 卖家 */
+.seller-card { }
+
+.seller-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.seller-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+}
+
+.seller-name {
+  font-size: 32rpx;
+  color: #222;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.seller-tip {
+  font-size: 24rpx;
+  color: #FF6B35;
+}
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  padding: 20rpx 28rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.book-btn {
+  background: #FF6B35 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 50rpx !important;
+  height: 96rpx !important;
+  line-height: 96rpx !important;
+  font-size: 34rpx !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.book-btn::after { border: none; }
+
+.book-btn-disabled {
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  background: #f0f0f0;
+  color: #999;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+}
