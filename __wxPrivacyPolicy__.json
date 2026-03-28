@@ -1,0 +1,31 @@
+{
+  "version": "1",
+  "langVersion": "1",
+  "privacyList": [
+    {
+      "apiType": "getUserInfo",
+      "apiName": "获取你的昵称、头像",
+      "why": "用于在二手哥平台展示您的个人身份"
+    },
+    {
+      "apiType": "chooseMedia",
+      "apiName": "选中的照片或视频",
+      "why": "用于上传商品图片"
+    },
+    {
+      "apiType": "camera",
+      "apiName": "摄像头",
+      "why": "用于拍摄商品图片"
+    },
+    {
+      "apiType": "album",
+      "apiName": "相册（仅读取）",
+      "why": "用于从相册选择商品图片"
+    },
+    {
+      "apiType": "chooseFile",
+      "apiName": "选中的文件",
+      "why": "用于上传商品相关文件"
+    }
+  ]
+}

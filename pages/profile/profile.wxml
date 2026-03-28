@@ -1,0 +1,100 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+
+  <!-- 未登录 -->
+  <view class="login-tip" wx:if="{{showLogin}}">
+    <view class="login-tip-text">请先登录后查看个人信息</view>
+    <button class="go-login-btn" bindtap="onTapLogin">去登录</button>
+  </view>
+
+  <!-- 已登录 -->
+  <block wx:else>
+
+    <!-- 用户信息 -->
+    <view class="user-card card">
+      <view class="avatar-wrap" bindtap="onTapAvatar">
+        <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <view class="avatar-edit-tip">修改</view>
+      </view>
+      <view class="user-info">
+        <input
+          class="nickname-input"
+          type="nickname"
+          value="{{userInfo.nickName}}"
+          placeholder="点击填写昵称"
+          placeholder-class="nickname-placeholder"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+        />
+        <view class="user-tag">点击头像或昵称可修改</view>
+      </view>
+    </view>
+
+    <!-- 寄售中 -->
+    <view class="section card">
+      <view class="section-header">
+        <view class="section-title">📦 寄售中</view>
+        <view class="section-count">{{sellingGoods.length}} 件</view>
+      </view>
+      <view wx:if="{{sellingGoods.length === 0}}" class="empty-tip">暂无寄售商品</view>
+      <scroll-view wx:else scroll-x class="goods-scroll">
+        <view
+          class="scroll-goods-item"
+          wx:for="{{sellingGoods}}"
+          wx:key="id"
+          bindtap="onTapGoods"
+          data-id="{{item.id}}"
+        >
+          <image class="scroll-goods-img" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="scroll-goods-views">👁 {{item.views}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 已售出 -->
+    <view class="section card">
+      <view class="section-header">
+        <view class="section-title">✅ 已售出</view>
+        <view class="section-count">{{soldGoods.length}} 件</view>
+      </view>
+      <view wx:if="{{soldGoods.length === 0}}" class="empty-tip">暂无已售商品</view>
+      <scroll-view wx:else scroll-x class="goods-scroll">
+        <view
+          class="scroll-goods-item"
+          wx:for="{{soldGoods}}"
+          wx:key="id"
+          bindtap="onTapGoods"
+          data-id="{{item.id}}"
+        >
+          <image class="scroll-goods-img" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="sold-buyer" wx:if="{{item.bookedBy}}">
+            <image class="buyer-avatar-sm" src="{{item.bookedBy.avatarUrl}}" mode="aspectFill" />
+            <text class="buyer-name-sm">{{item.bookedBy.nickName}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 我的预订 -->
+    <view class="section card">
+      <view class="section-header">
+        <view class="section-title">🛒 我的预订</view>
+        <view class="section-count">{{bookedGoods.length}} 件</view>
+      </view>
+      <view wx:if="{{bookedGoods.length === 0}}" class="empty-tip">暂无预订记录</view>
+      <scroll-view wx:else scroll-x class="goods-scroll">
+        <view
+          class="scroll-goods-item"
+          wx:for="{{bookedGoods}}"
+          wx:key="id"
+          bindtap="onTapGoods"
+          data-id="{{item.id}}"
+        >
+          <image class="scroll-goods-img" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="scroll-goods-seller">{{item.seller.nickName}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+  </block>
+</view>

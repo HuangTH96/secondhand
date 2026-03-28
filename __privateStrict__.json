@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "owner": "二手哥",
+  "updateDate": "2024-01-01",
+  "apiList": [
+    {
+      "apiType": "wx.getUserProfile",
+      "apiName": "获取你的昵称、头像",
+      "why": "用于在二手哥平台展示您的个人身份"
+    }
+  ]
+}

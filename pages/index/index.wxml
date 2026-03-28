@@ -1,0 +1,59 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+
+  <!-- 隐私授权弹窗 -->
+  <view class="privacy-mask" wx:if="{{showPrivacy}}">
+    <view class="privacy-box">
+      <view class="privacy-title">隐私保护提示</view>
+      <view class="privacy-content">
+        感谢使用「二手哥」！在使用前，请您仔细阅读
+        <text class="link">{{privacyContractName}}</text>
+        。我们重视您的隐私，仅在必要时收集您的信息，用于提供服务。
+      </view>
+      <view class="privacy-btns">
+        <button class="btn-refuse" bindtap="onRefusePrivacy">不同意</button>
+        <button id="agree-btn" class="btn-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onAgreePrivacy">同意并继续</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <view class="login-wrap" wx:if="{{showLogin && !showPrivacy}}">
+    <image class="login-logo" src="../../images/logo.png" mode="aspectFit" />
+    <view class="login-title">欢迎来到二手哥</view>
+    <view class="login-sub">登录后可预订商品、发布寄售</view>
+    <button
+      class="login-btn"
+      open-type="getUserInfo"
+      bindgetuserinfo="onGetUserInfo"
+    >
+      <image src="../../images/wechat_icon.png" class="wx-icon" />
+      微信一键登录
+    </button>
+  </view>
+
+  <!-- 商品列表 -->
+  <block wx:if="{{!showLogin}}">
+    <view class="page-title">🛒 二手市场</view>
+
+    <view wx:if="{{goods.length === 0}}" class="empty-tip">暂无在售商品</view>
+
+    <view class="goods-grid">
+      <view class="goods-card card" wx:for="{{goods}}" wx:key="id">
+        <image
+          class="goods-img"
+          src="{{item.images[0]}}"
+          mode="aspectFill"
+          bindtap="onTapGoods"
+          data-id="{{item.id}}"
+        />
+        <view class="goods-info">
+          <view class="goods-price">¥{{item.price}}</view>
+          <view class="goods-views">{{item.views}} 人看过</view>
+          <button class="book-btn" bindtap="onTapBook" data-id="{{item.id}}">预订</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

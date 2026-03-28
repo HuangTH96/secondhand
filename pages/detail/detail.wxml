@@ -1,0 +1,63 @@
+<!-- pages/detail/detail.wxml -->
+<view class="container" wx:if="{{goods}}">
+
+  <!-- 九宫格图片 -->
+  <view class="img-grid">
+    <view
+      class="img-cell"
+      wx:for="{{images}}"
+      wx:key="index"
+      bindtap="onPreviewImage"
+      data-index="{{index}}"
+    >
+      <image
+        wx:if="{{item}}"
+        class="img-real"
+        src="{{item}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="img-empty">
+        <text class="img-empty-icon">＋</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格 -->
+  <view class="price-bar">
+    <text class="price">¥{{goods.price}}</text>
+    <text class="status {{goods.status === 'booked' ? 'status-booked' : ''}}">
+      {{goods.status === 'on_sale' ? '在售' : '已预订'}}
+    </text>
+  </view>
+
+  <!-- 描述 -->
+  <view class="section card">
+    <view class="section-title">商品描述</view>
+    <view class="desc-text">{{goods.desc}}</view>
+  </view>
+
+  <!-- 卖家信息 -->
+  <view class="section card seller-card" bindtap="onTapSeller">
+    <view class="section-title">寄售人</view>
+    <view class="seller-row">
+      <image class="seller-avatar" src="{{goods.seller.avatarUrl}}" mode="aspectFill" />
+      <view class="seller-info">
+        <view class="seller-name">{{goods.seller.nickName}}</view>
+        <view class="seller-tip">点击查看主页 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部预订按钮 -->
+  <view class="bottom-bar">
+    <button
+      wx:if="{{canBook}}"
+      class="book-btn"
+      bindtap="onTapBook"
+    >立即预订</button>
+    <view wx:else class="book-btn-disabled">
+      {{goods.status === 'booked' ? '已被预订' : '登录后可预订'}}
+    </view>
+  </view>
+
+</view>
